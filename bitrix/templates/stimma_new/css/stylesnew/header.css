@@ -1849,3 +1849,88 @@ header.personal-opened .header-cont{
 		width: 30px;
 	}
 }
+
+.order-gift-cont{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 24px 30px 18px;
+}
+
+.order-gift-title{
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--peach);
+}
+
+.order-gift-block{
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 5px 15px;
+	background: #FDEBDD;
+}
+
+.order-gift-block-title{
+	font-size: 14px;
+}
+
+.order-gift-label-block{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding-left: 20px;
+}
+
+.order-gift-label{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	font-size: 14px;
+    font-weight: 600;
+}
+
+.order-gift-label input{
+	display: none;
+}
+
+.order-gift-label .radio{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 20px;
+	height: 20px;
+	width: 20px;
+	border-radius: 50%;
+	background: transparent;
+	border: 1px solid var(--graphite);
+}
+
+.order-gift-label .radio svg{
+	opacity: 0;
+}
+
+.order-gift-label input:checked ~ .radio{
+	background: var(--peach);
+	border-color: var(--peach);
+	color: var(--white);
+}
+
+.order-gift-label input:checked ~ .radio svg{
+	opacity: 1;
+}
+
+@media(max-width: 600px){
+	.order-gift-cont{
+	    margin: 12px 15px 12px;
+	}
+
+	.order-gift-block{
+		padding: 5px 10px;
+	}
+
+	.order-gift-block-title{
+		font-size: 12px;
+	}
+}

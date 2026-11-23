@@ -1010,7 +1010,7 @@ if(!empty($textRunning))
     }
 
     $start = strtotime(date('21.11.2026 00:00:01'));
-    $end = strtotime(date('23.11.2026 23:59:59'));
+    $end = strtotime(date('30.11.2026 23:59:59'));
     $cur = strtotime(date('d.m.Y H:i:s'));
     $isTask316 = $cur >= $start && $cur <= $end;
     ?>
