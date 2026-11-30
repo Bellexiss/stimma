@@ -182,46 +182,46 @@
 }
 
 :root{
---white: #ffffff;
---white-o:#FFFFFFCC;
---white-o2:#FFFFFF80;
---white-semi:#F5F5F5;
---beige:#FFF7E7;
---badge-white:#FEF9E6;
---graphite:#1E1E1E;
---gray:#353535;
---lightgray:#999999;
---peach: #FE9D56;
---peach-o:#FE9D561A;
---fiol:#3A0032;
---border-h:#D9D9D9;
---social-c:#D2D2D2;
---color-h:#6D6363;
---border-head:#E2E2E2;
---border-f:#99999980;
---breadcrambs:#505050; 
---black-o:#0000004D;
---black-o2:#00000033;
---black: #000000;
---pagination:#C0BFBF;
---form-star:#CB594F;
---red:#F35252;
---red-err:#ED1C24;
---care-b:#DFDCDC;
---del:#34343B;
---biege2:#F2E2C2;
---pho:#E2E2E233;
---loal-b:#1E1E1E26;
---accum-bg:#1E1E1EE5;
---bonus: #DCDCDC;
---filter-b:#9999994D;
---slider-b:#FFFFFF33;
---basket-t:#54545C;
---person-b:#D9D9D980;
---blue: #BED5E5; 
---badge-fiol:#301130;
---grad:radial-gradient(91.3% 91.3% at 64.76% 23.9%, #D9E7EA 0%, #CBDDE1 100%);
---filt-gr:#EDEDED;
+  --white: #ffffff;
+  --white-o:#FFFFFFCC;
+  --white-o2:#FFFFFF80;
+  --white-semi:#F5F5F5;
+  --beige:#FFF7E7;
+  --badge-white:#FEF9E6;
+  --graphite:#1E1E1E;
+  --gray:#353535;
+  --lightgray:#999999;
+  --peach: #FE9D56;
+  --peach-o:#FE9D561A;
+  --fiol:#3A0032;
+  --border-h:#D9D9D9;
+  --social-c:#D2D2D2;
+  --color-h:#6D6363;
+  --border-head:#E2E2E2;
+  --border-f:#99999980;
+  --breadcrambs:#505050; 
+  --black-o:#0000004D;
+  --black-o2:#00000033;
+  --black: #000000;
+  --pagination:#C0BFBF;
+  --form-star:#CB594F;
+  --red:#F35252;
+  --red-err:#ED1C24;
+  --care-b:#DFDCDC;
+  --del:#34343B;
+  --biege2:#F2E2C2;
+  --pho:#E2E2E233;
+  --loal-b:#1E1E1E26;
+  --accum-bg:#1E1E1EE5;
+  --bonus: #DCDCDC;
+  --filter-b:#9999994D;
+  --slider-b:#FFFFFF33;
+  --basket-t:#54545C;
+  --person-b:#D9D9D980;
+  --blue: #BED5E5; 
+  --badge-fiol:#301130;
+  --grad:radial-gradient(91.3% 91.3% at 64.76% 23.9%, #D9E7EA 0%, #CBDDE1 100%);
+  --filt-gr:#EDEDED;
 
   --family2: 'CloserText';
 }
@@ -2420,8 +2420,32 @@ body .filter.label_block input+label {
   padding-top: 8px;
 }
 
-
 .winter-decoration .header-cont:before{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor11.gif);
+  z-index: 2;
+  background-size: contain;
+}
+
+.winter-decoration .header-menu-canvas .offcanvas-body:before{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor11.gif);
+  z-index: 4;
+  background-size: contain;
+}
+
+
+/*.winter-decoration .header-cont:before{
   content: "";
   position: absolute;
   left: 0;
@@ -2431,6 +2455,24 @@ body .filter.label_block input+label {
   background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor1.png);
   z-index: 2;
   background-size: contain;
+  animation: crossfadeBgrev 1s ease-in-out infinite;
+  transition: .3s all ease-in-out;
+}
+
+.winter-decoration .header-cont:after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor2.png);
+  z-index: 2;
+  background-size: contain;
+  background-position: 10px;
+  opacity: 0;
+  animation: crossfadeBg 1s ease-in-out infinite;
+  transition: .3s all ease-in-out;
 }
 
 .winter-decoration .header-menu-canvas .offcanvas-body:before{
@@ -2443,16 +2485,56 @@ body .filter.label_block input+label {
   background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor2.png);
   z-index: 4;
   background-size: contain;
+  animation: crossfadeBgrev 1s ease-in-out infinite;
+}
+
+.winter-decoration .header-menu-canvas .offcanvas-body:after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: url(/bitrix/templates/stimma_new/images/imgnew/wdecor1.png);
+  z-index: 4;
+  background-size: contain;
+  background-position: -20px;
+  opacity: 0;
+  animation: crossfadeBg 1s ease-in-out infinite;
+}*/
+
+@keyframes crossfadeBg {
+  0%, 35% {
+    opacity: 0;
+  }
+  50%, 85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crossfadeBgrev {
+  0%, 35% {
+    opacity: 1;
+  }
+  50%, 85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1000px) {
     .winter-decoration .header-menu-canvas .offcanvas-body:before {
-        height: 72px;
+        height: 20px;
     }
 }
 
 @media (max-width: 700px) {
     .winter-decoration .header-menu-canvas .offcanvas-body:before {
-        height: 27px;
+        height: 20px;
     }
 }

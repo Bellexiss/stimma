@@ -365,7 +365,7 @@ if($setting_fop == 'Y'){
 
 
 $merchant_id = '5334';
-$merchant_secret = '158884b6494b43b860abd0982eedd743e964251d';
+$merchant_secret = '42ce45d99bd7190983b106f1aac9407bd24f4fb4';
 $salt = sha1(microtime(true));
 $sign = hash_hmac('sha512', $salt, $merchant_secret);
 $urlBack = 'https://stimma.ua/order/?ORDER_ID=';
@@ -1052,7 +1052,8 @@ if($order['PAYED'] != 'Y' && !isset($_GET['SUCCESS']) && $amount-$minus_price > 
             return $decoded;
         }
         $orderId = 'ORDER-' . $orderID;
-        $amount  = $order['PRICE'];
+        //$amount  = $order['PRICE'];
+        $amount = 0;
         $partsCount = 3; // от 2 до 25
         $merchantType = 'PP'; // PP — Оплата частями
         $products=[];
@@ -1065,6 +1066,7 @@ if($order['PAYED'] != 'Y' && !isset($_GET['SUCCESS']) && $amount-$minus_price > 
                 'count' => round($bitem['QUANTITY']),
                 'price' => round($bitem['PRICE'])
             ];
+            $amount += round($bitem['PRICE']) * round($bitem['QUANTITY']);
         }
 
 

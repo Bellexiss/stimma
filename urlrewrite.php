@@ -16,6 +16,14 @@ $arUrlRewrite=array (
     'PATH' => '/ru/catalog/index.php',
     'SORT' => 100,
   ),
+  30 => 
+  array (
+    'CONDITION' => '#^/ru/authors/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/ru/authors/index.php',
+    'SORT' => 100,
+  ),
   0 => 
   array (
     'CONDITION' => '#^/ru/search/#',
@@ -48,12 +56,36 @@ $arUrlRewrite=array (
     'PATH' => '/search2/index.php',
     'SORT' => 100,
   ),
+  28 => 
+  array (
+    'CONDITION' => '#^/ru/blog/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/ru/blog/index.php',
+    'SORT' => 100,
+  ),
+  29 => 
+  array (
+    'CONDITION' => '#^/authors/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/authors/index.php',
+    'SORT' => 100,
+  ),
   7 => 
   array (
     'CONDITION' => '#^/search/#',
     'RULE' => '',
     'ID' => 'bitrix:catalog.section',
     'PATH' => '/search/index.php',
+    'SORT' => 100,
+  ),
+  27 => 
+  array (
+    'CONDITION' => '#^/blog/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/blog/index.php',
     'SORT' => 100,
   ),
 );

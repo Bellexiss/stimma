@@ -1681,15 +1681,15 @@ else
                                             ?>
 
                                             <?
-                                        }
-                                        elseif($arResult['TEXT'])
+                                        } 
+                                        /*elseif($arResult['TEXT'])
                                         {
                                             ?><div style="color: red;text-align: center;"><?= $arResult['TEXT'] ?></div><?
-                                        }
-                                        elseif($arResult['TEXT_SUCC'])
+                                        }*/
+                                        /*elseif($arResult['TEXT_SUCC'])
                                         {
                                             ?><div style="color: green;text-align: center;"><?= $arResult['TEXT_SUCC'] ?></div><?
-                                        }
+                                        }*/
                                         ?>
                                         <?
                                         if($arResult['JULY_ACTION'] && $totalCount == 1)
@@ -1700,9 +1700,55 @@ else
                                         }
                                         else
                                         {
+                                            if(MIK_2026 && !isset($_COOKIE['mik_gift']))
+                                            {
+                                                ?>
+                                                <div class="order-gift-cont">
+                                                    <div class="order-gift-title">
+                                                        Що покласти тобі під подушку від STIMMA? 🎁
+                                                    </div>
+                                                    <div class="order-gift-block">
+                                                        <div class="order-gift-block-title">
+                                                            Обери свій безкоштовний подарунок до Дня святого Миколая.
+                                                        </div>
+                                                        <div class="order-gift-label-block">
+                                                            <label class="order-gift-label">
+                                                                <input type="radio" name="gift1" value="1" <?= $_COOKIE['mik_gift'] == 1 ? 'checked' : '' ?>>
+                                                                <span class="radio">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                        <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="text">
+                                                                    <b>Цукерку.</b> Цього року я була чемною!
+                                                                </span>
+                                                            </label>
+                                                            <label class="order-gift-label">
+                                                                <input type="radio" name="gift1" value="2" <?= $_COOKIE['mik_gift'] == 2 ? 'checked' : '' ?>>
+                                                                <span class="radio">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                        <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="text">
+                                                                    <b>Різочку.</b> Ну, майже чемною!
+                                                                </span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <span class="afterthisgift"></span>
+                                                
+                                                <?
+                                            }
+                                            else
+                                            {
+                                                ?><input type="radio" name="gift1" style="display:none;" value="<?= $_COOKIE['mik_gift'] ?>" checked><?
+                                            }
                                             ?>
+                                            
 
-                                            <button class="info-btn info-btn-black create_order">
+                                            <button class="info-btn info-btn-black create_order <?= MIK_2026 ? 'choose_your_gift' : '' ?>">
                                                 <?=UA?'Перейти до оплати':'Перейти к оплате'?>
                                             </button>
                                             <?
@@ -3069,6 +3115,7 @@ else
 		);
 		?>
 	</div>
+    <script>var mik_2026 = <?= MIK_2026 ? 1 : 0 ?>; </script>
 	<?
 	$signer = new Main\Security\Sign\Signer;
 	$signedParams = $signer->sign(base64_encode(serialize($arParams)), 'sale.order.ajax');

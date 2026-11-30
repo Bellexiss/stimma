@@ -151,11 +151,18 @@ $comment = $_POST['comment'];
 if(!empty($_POST['adress_comment']))
     $comment .= '. Коментар до адреси: '.$_POST['adress_comment'];
 
+
+
 if(isset($_SESSION['tssstimma']) && $_SESSION['tssstimma'])
 {
     $comment .= ' --> Застосовано промо-код на безкоштовну доставку (TSSSTIMMA) ';
     unset($_SESSION['tssstimma']);
 }
+
+if(MIK_2026 && ($_COOKIE['mik_gift'] == 1 || $_POST['gift1'] == 1))
+    $comment .= '. ЦУКЕРКА';
+elseif(MIK_2026 && ($_COOKIE['mik_gift'] == 2 || $_POST['gift1'] == 2))
+    $comment .= '. РІЗОЧКА';
 
 $arFields = array(
     "LID" => $site_id,
@@ -662,7 +669,9 @@ if($order_id > 0)
         $DB->Query('update b_sale_order set CURRENCY = \'STI\' where ID = '.$order_id);
 
 }
-// Отправка в 1с
+// Отправка в 1с 
+
+unset($_COOKIE['mik_gift']); 
 
 global $APPLICATION;
 $APPLICATION->RestartBuffer();

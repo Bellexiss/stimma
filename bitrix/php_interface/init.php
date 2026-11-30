@@ -38,6 +38,11 @@ $time2 = strtotime(date('31.12.2027 23:59:59'));
 $isActionSekfdate = strtotime(date('d.m.Y H:i:s')) >= $time1 && strtotime(date('d.m.Y H:i:s')) <= $time2;
 define('SEKFDATE',$isActionSekfdate);
 
+$time1 = DEV ? strtotime(date('20.11.2026 00:00:01')) : strtotime(date('04.12.2026 00:00:01'));
+$time2 = strtotime(date('06.12.2026 23:59:59'));
+$isMik2026 = strtotime(date('d.m.Y H:i:s')) >= $time1 && strtotime(date('d.m.Y H:i:s')) <= $time2;
+define('MIK_2026',$isMik2026);
+
 $utmFields = [
     '_fbc',
     '_fbp',
@@ -1942,40 +1947,50 @@ function getBasketNewHtml($basket = false)
         }
         ?>
 
-        <div class="order-gift-cont">
-            <div class="order-gift-title">
-                Що покласти тобі під подушку від STIMMA? 🎁
-            </div>
-            <div class="order-gift-block">
-                <div class="order-gift-block-title">
-                    Обери свій безкоштовний подарунок до Дня святого Миколая.
+        <?
+        if(MIK_2026)
+        {
+            ?>
+            <div class="order-gift-cont">
+                <div class="order-gift-title">
+                    Що покласти тобі під подушку від STIMMA? 🎁
                 </div>
-                <div class="order-gift-label-block">
-                    <label class="order-gift-label">
-                        <input type="radio" name="gift1">
-                        <span class="radio">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
-                            </svg>
-                        </span>
-                        <span class="text">
-                            <b>Цукерку.</b> Цього року я була чемною!
-                        </span>
-                    </label>
-                    <label class="order-gift-label">
-                        <input type="radio" name="gift1">
-                        <span class="radio">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
-                            </svg>
-                        </span>
-                        <span class="text">
-                            <b>Різочку.</b> Ну, майже чемною!
-                        </span>
-                    </label>
+                <div class="order-gift-block">
+                    <div class="order-gift-block-title">
+                        Обери свій безкоштовний подарунок до Дня святого Миколая.
+                    </div>
+                    <div class="order-gift-label-block">
+                        <label class="order-gift-label">
+                            <input type="radio" name="gift1" value="1" <?= $_COOKIE['mik_gift'] == 1 ? 'checked' : '' ?>>
+                            <span class="radio">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
+                                </svg>
+                            </span>
+                            <span class="text">
+                                <b>Цукерку.</b> Цього року я була чемною!
+                            </span>
+                        </label>
+                        <label class="order-gift-label">
+                            <input type="radio" name="gift1" value="2" <?= $_COOKIE['mik_gift'] == 2 ? 'checked' : '' ?>>
+                            <span class="radio">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" fill="currentcolor"/>
+                                </svg>
+                            </span>
+                            <span class="text">
+                                <b>Різочку.</b> Ну, майже чемною!
+                            </span>
+                        </label>
+                    </div>
                 </div>
             </div>
-        </div>
+            <span class="afterthisgift"></span>
+
+        <?
+        }
+        ?>
+        
 
         <div class="offcanvas-footer">
             <?
@@ -2173,7 +2188,7 @@ function getBasketNewHtml($basket = false)
                     }
             ?>
             <div class="basket-header-btn">
-                <a href="<?=UA?'':'/ru'?>/order/" class="info-btn info-btn-black">
+                <a href="<?=UA?'':'/ru'?>/order/" class="info-btn info-btn-black <?= MIK_2026 ? 'choose_your_gift' : '' ?>" >
                     Оформити замовлення
                 </a>
                 <?/*<a href="#" class="info-btn ">
@@ -2391,10 +2406,171 @@ function setMinimumPrice()
 
 }
 
+if(isset($_GET['activate_blog_comment']))
+{
+    global $DB;
+    $DB->Query('update blog_comments set UF_ACTIVE = 1 where ID = ' . $_GET['activate_blog_comment']);
+    LocalRedirect($APPLICATION->GetCurPageParam('',['activate_blog_comment']));
+    exit();
+}
+if(isset($_GET['deactivate_blog_comment']))
+{
+    global $DB;
+    $DB->Query('update blog_comments set UF_ACTIVE = 0 where ID = ' . $_GET['deactivate_blog_comment']);
+    LocalRedirect($APPLICATION->GetCurPageParam('',['deactivate_blog_comment']));
+    exit();
+}
+if(isset($_GET['delete_blog_comment']))
+{
+    global $DB;
+    $DB->Query('delete from blog_comments where ID = ' . $_GET['delete_blog_comment']);
+    $DB->Query('delete from blog_likes where UF_COMMENT_ID = ' . $_GET['delete_blog_comment']);
+    LocalRedirect($APPLICATION->GetCurPageParam('',['delete_blog_comment']));
+    exit();
+}
 
 AddEventHandler('main', 'OnAdminTabControlBegin', 'MyOnAdminTabControlBegin');
 function MyOnAdminTabControlBegin(&$form)
 {
+    if($GLOBALS['APPLICATION']->GetCurPage()=='/bitrix/admin/iblock_element_edit.php' && $_REQUEST['IBLOCK_ID']==28)
+    {
+        global $DB,$USER,$APPLICATION;
+        $elid = $_REQUEST['ID'];
+        $res = $DB->Query('select * from blog_comments where UF_ID = ' . $elid . ' order by ID desc');
+        $comments = [];
+        $content = '';
+        
+        while ($comment = $res->Fetch())
+        {
+            $pageActivate = $APPLICATION->GetCurPageParam('activate_blog_comment='.$comment['ID'],[]);
+            $pageDeActivate = $APPLICATION->GetCurPageParam('deactivate_blog_comment='.$comment['ID'],[]);
+            $pageDelete = $APPLICATION->GetCurPageParam('delete_blog_comment='.$comment['ID'],[]);
+            $contentComment = '';
+            $user = $USER->GetByID($comment['UF_AUTHOR'])->Fetch();
+            $contentComment .= 'Користувач: <a href="/bitrix/admin/user_edit.php?lang=ru&ID='.$user['ID'].'">['.$user['ID'].'] '.$user['NAME'].' '.$user['LAST_NAME'].'</a><br>';
+            $contentComment .= 'Коментар: '.$comment['UF_COMMENT'].'<br>';
+            $contentComment .= 'Дата додавання: '.date('d.m.Y H:i',$comment['UF_DATE_ADD']).'<br>';
+            if($comment['UF_ACTIVE']) $contentComment .= '<a href="'.$pageDeActivate.'">Зняти активність</a>';
+            else $contentComment .= '<a href="'.$pageActivate.'">Підтвердити</a>';
+            $contentComment .= '&nbsp;&nbsp;&nbsp;&nbsp;<a href="'.$pageDelete.'">Видалити</a>';
+            $comments[] = $comment;
+            $content .= '<tr><td>'.$contentComment.'<hr></td></tr>';
+        }
+
+        $form->tabs[] = array('DIV' => 'ib_add_edit', 'TAB' => 'Коментарі', 'TITLE' => 'Коментарі', 'CONTENT'=>$content);
+
+
+        $res=$DB->Query('select * from blog_faq where UF_BLOG_ID = ' . $_GET['ID'] . ' order by ID asc');
+        while ($record =$res->Fetch())
+            $questions[] = $record;
+
+        $content='';
+        foreach ($questions as $index => $question)
+        {
+            if($question['UF_LANG_ID'] == 'ru') continue;
+            $content.='<tr><td class="adm-detail-content-cell-r"><label>Запитання</label><input style="width:100%;" name="blog_faq[ua][is]['.$question['ID'].'][question]" type="text" value="'.$question['UF_QUESTION'].'"></td></tr>';
+            $content.='<tr><td class="adm-detail-content-cell-r"><label>Відповідь (можна html)</label><textarea style="width:100%;height:200px;" name="blog_faq[ua][is]['.$question['ID'].'][answer]">'.$question['UF_ANSWER'].'</textarea></td></tr>';
+            $content.='<tr class="block_faq" style="border-bottom:1px solid black;"><td class="adm-detail-content-cell-r"><input type="checkbox" name="blog_faq[ua][is]['.$question['ID'].'][delete]">Видалити</td></tr>';
+        }
+
+        $content.='<tr><td class="adm-detail-content-cell-r"><label>Запитання</label><input style="width:100%;" name="blog_faq[ua][new][question][]" type="text" value=""></td></td></tr>';
+        $content.='<tr><td class="adm-detail-content-cell-r"><label>Відповідь (можна html)</label><textarea style="width:100%;height:200px;" name="blog_faq[ua][new][answer][]"></textarea></td></td></tr>';
+        $content.='<tr class="block_faq" style="border-bottom:1px solid black;"><td class="adm-detail-content-cell-r"></td></tr>';
+
+        $content.='<tr><td><button type="button" id="add_faq" class="adm-btn">+ Додати питання</button></td></tr>';
+        $content .= <<<HTML
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.getElementById('add_faq').addEventListener('click', function () {
+
+        const blocks = document.querySelectorAll('tr.block_faq');
+        if (!blocks.length) return;
+
+        const lastBlock = blocks[blocks.length - 1];
+
+        const html = `
+<tr>
+    <td class="adm-detail-content-cell-r">
+        <label>Запитання</label>
+        <input style="width:100%;" name="blog_faq[ua][new][question][]" type="text" value="">
+    </td>
+</tr>
+<tr>
+    <td class="adm-detail-content-cell-r">
+        <label>Відповідь (можна html)</label>
+        <textarea style="width:100%;height:200px;" name="blog_faq[ua][new][answer][]"></textarea>
+    </td>
+</tr>
+<tr class="block_faq" style="border-bottom:1px solid black;">
+    <td class="adm-detail-content-cell-r"></td>
+</tr>`;
+
+        lastBlock.insertAdjacentHTML('afterend', html);
+    });
+
+});
+</script>
+HTML;
+
+
+        $contentRu='';
+        foreach ($questions as $index => $question)
+        {
+            if($question['UF_LANG_ID'] == 'ua') continue;
+            $contentRu.='<tr><td class="adm-detail-content-cell-r"><label>Запитання</label><input style="width:100%;" name="blog_faq[ru][is]['.$question['ID'].'][question]" type="text" value="'.$question['UF_QUESTION'].'"></td></tr>';
+            $contentRu.='<tr><td class="adm-detail-content-cell-r"><label>Відповідь (можна html)</label><textarea style="width:100%;height:200px;" name="blog_faq[ru][is]['.$question['ID'].'][answer]">'.$question['UF_ANSWER'].'</textarea></td></tr>';
+            $contentRu.='<tr class="block_faq_ru" style="border-bottom:1px solid black;"><td class="adm-detail-content-cell-r"><input type="checkbox" name="blog_faq[ru][is]['.$question['ID'].'][delete]">Видалити</td></tr>';
+        }
+
+        $contentRu.='<tr><td class="adm-detail-content-cell-r"><label>Запитання</label><input style="width:100%;" name="blog_faq[ru][new][question][]" type="text" value=""></td></td></tr>';
+        $contentRu.='<tr><td class="adm-detail-content-cell-r"><label>Відповідь (можна html)</label><textarea style="width:100%;height:200px;" name="blog_faq[ru][new][answer][]"></textarea></td></td></tr>';
+        $contentRu.='<tr class="block_faq_ru" style="border-bottom:1px solid black;"><td class="adm-detail-content-cell-r"></td></tr>';
+
+        $contentRu.='<tr><td><button type="button" id="add_faq_ru" class="adm-btn">+ Додати питання</button></td></tr>';
+        $contentRu .= <<<HTML
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.getElementById('add_faq_ru').addEventListener('click', function () {
+
+        const blocks_ru = document.querySelectorAll('tr.block_faq_ru');
+        if (!blocks_ru.length) return;
+
+        const lastBlock = blocks_ru[blocks_ru.length - 1];
+
+        const html = `
+<tr>
+    <td class="adm-detail-content-cell-r">
+        <label>Запитання</label>
+        <input style="width:100%;" name="blog_faq[ru][new][question][]" type="text" value="">
+    </td>
+</tr>
+<tr>
+    <td class="adm-detail-content-cell-r">
+        <label>Відповідь (можна html)</label>
+        <textarea style="width:100%;height:200px;" name="blog_faq[ru][new][answer][]"></textarea>
+    </td>
+</tr>
+<tr class="block_faq_ru" style="border-bottom:1px solid black;">
+    <td class="adm-detail-content-cell-r"></td>
+</tr>`;
+
+        lastBlock.insertAdjacentHTML('afterend', html);
+    });
+
+});
+</script>
+HTML;
+
+        $form->tabs[] = array('DIV' => 'my_custom_tab_ua', 'TAB' => 'FAQ UA', 'TITLE' => 'FAQ для блогу UA', 'CONTENT'=>$content);
+        $form->tabs[] = array('DIV' => 'my_custom_tab_ru', 'TAB' => 'FAQ RU', 'TITLE' => 'FAQ для блогу RU', 'CONTENT'=>$contentRu);
+        
+    }
     if($GLOBALS['APPLICATION']->GetCurPage()=='/bitrix/admin/iblock_element_edit.php' && $_REQUEST['IBLOCK_ID']==21)
     {
         global $DB;
@@ -6993,13 +7169,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr>
     <td class="adm-detail-content-cell-r">
         <label>Запитання</label>
-        <input style="width:100%;" name="faq[new][question][]" type="text" value="">
+        <input style="width:100%;" name="faq[ru][new][question][]" type="text" value="">
     </td>
 </tr>
 <tr>
     <td class="adm-detail-content-cell-r">
         <label>Відповідь (можна html)</label>
-        <textarea style="width:100%;height:200px;" name="faq[new][answer][]"></textarea>
+        <textarea style="width:100%;height:200px;" name="faq[ru][new][answer][]"></textarea>
     </td>
 </tr>
 <tr class="block_faq_ru" style="border-bottom:1px solid black;">
@@ -7065,6 +7241,46 @@ if(isset($_POST['faq']))
             $DB->Query('delete from faq_sections where ID = ' . $id);
         else
             $DB->Query('update faq_sections set UF_QUESTION = \'' . addslashes($item['question']).'\', UF_ANSWER = \''.addslashes($item['answer']).'\' where ID = ' . $id);
+    }
+}
+
+if(isset($_POST['blog_faq']))
+{
+
+    foreach ($_POST['blog_faq']['ua']['new']['question'] as $index => $question)
+    {
+        echo $index.'<br>';
+        $question=trim($question);
+        $answer=trim($_POST['blog_faq']['ua']['new']['answer'][$index]);
+
+        if(!empty($question) && !empty($answer))
+            $DB->Query('insert into blog_faq (UF_BLOG_ID,UF_QUESTION,UF_ANSWER,UF_LANG_ID) values ('.$_POST['ID'].',\''.addslashes($question).'\',\''.addslashes($answer).'\',\'ua\')');
+    }
+
+    foreach ($_POST['blog_faq']['ua']['is'] as $id => $item)
+    {
+        if(isset($item['delete']))
+            $DB->Query('delete from blog_faq where ID = ' . $id);
+        else
+            $DB->Query('update blog_faq set UF_QUESTION = \'' . addslashes($item['question']).'\', UF_ANSWER = \''.addslashes($item['answer']).'\' where ID = ' . $id);
+    }
+
+    foreach ($_POST['blog_faq']['ru']['new']['question'] as $index => $question)
+    {
+        echo $index.'<br>';
+        $question=trim($question);
+        $answer=trim($_POST['blog_faq']['ru']['new']['answer'][$index]);
+
+        if(!empty($question) && !empty($answer))
+            $DB->Query('insert into blog_faq (UF_BLOG_ID,UF_QUESTION,UF_ANSWER,UF_LANG_ID) values ('.$_POST['ID'].',\''.addslashes($question).'\',\''.addslashes($answer).'\',\'ru\')');
+    }
+
+    foreach ($_POST['blog_faq']['ru']['is'] as $id => $item)
+    {
+        if(isset($item['delete']))
+            $DB->Query('delete from blog_faq where ID = ' . $id);
+        else
+            $DB->Query('update blog_faq set UF_QUESTION = \'' . addslashes($item['question']).'\', UF_ANSWER = \''.addslashes($item['answer']).'\' where ID = ' . $id);
     }
 }
 
@@ -7339,10 +7555,15 @@ function sendPurchaseData($orderId)
     while ($record = $propsDB->Fetch())
         $props[$record['CODE']] = $record['VALUE'];
 
-    $basket = [];
+                
+    $basket = $basketFB = $items_sku_fb = [];
     $res = $DB->Query('select * from b_sale_basket where ORDER_ID = ' . $orderId);
     while ($record = $res->Fetch())
+    {
         $basket[] = ['item_id' => $record['PRODUCT_ID'], 'price' => round($record['PRICE'],2), 'quantity' => intval($record['QUANTITY'])];
+        $basketFB[] = ['id' => $record['PRODUCT_ID'], 'item_price' => round($record['PRICE'],2), 'quantity' => intval($record['QUANTITY'])];
+        $items_sku_fb[] = $record['PRODUCT_ID'];
+    }
 
 
 
@@ -7364,7 +7585,9 @@ function sendPurchaseData($orderId)
         'ip'            => $props['IP'],
         'user_agent'    => $props['UAGENT'],
         'tt_click_id'    => $props['TTCLID'],
-        'items'         => $basket
+        'items'         => $basket,
+        'items_fb'         => $basketFB,
+        'items_sku_fb'         => $items_sku_fb
     ];
 
     //if($props['FBC']) $orderFromDb['fbc'] = $props['FBC'];
@@ -7382,3 +7605,15 @@ function sendPurchaseData($orderId)
     Bitrix\Main\Diag\Debug::writeToFile($ga_response, "response purchase GA ". $orderFromDb['order_id'], '/___purchase.txt');
     Bitrix\Main\Diag\Debug::writeToFile($tt_response, "response purchase TikTok ". $orderFromDb['order_id'], '/___purchase.txt');
 }
+
+
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/include/blog_article_constructor.php';
+
+AddEventHandler(
+    'main',
+    'OnAdminIBlockElementEdit',
+    [
+        'BlogArticleConstructorAdmin',
+        'onInit',
+    ]
+);

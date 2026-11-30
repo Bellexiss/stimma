@@ -379,8 +379,13 @@ $textRunning=str_replace('<>',$space,$textRunning);
 </head>
 
 <?//$bIndexBot = CMax::checkIndexBot();?>
-
-<body class="<?=($bIndexBot || $bIndex ? "wbot" : "");?> <?=!empty($textRunning) ? 'run-line-body' : ''?>" id="main" data-site="<?=SITE_DIR?>">
+<?
+$start = DEV ? strtotime(date('20.11.2026 00:00:01')) : strtotime(date('01.12.2026 00:00:01'));
+$end = strtotime(date('15.01.2027 23:59:59'));
+$cur = strtotime(date('d.m.Y H:i:s'));
+$winterDecoration = $cur >= $start && $cur <= $end;
+?>
+<body class="<?=($bIndexBot || $bIndex ? "wbot" : "");?> <?=!empty($textRunning) ? 'run-line-body' : ''?> <?= $winterDecoration ? 'winter-decoration' : '' ?>" id="main" data-site="<?=SITE_DIR?>">
 <div id="panel"><?$APPLICATION->ShowPanel();?></div>
     <?
 
@@ -1032,7 +1037,7 @@ if(!empty($textRunning))
                     <div class="header-menu-item">
                         <a href="<?=$ru?>/catalog/rasprodazha/" class="header-menu-link">
                             <span style="color:var(--peach)">
-                                <?= LANGUAGE_ID == 'ua' ? 'BLACK FRIDAY' : 'BLACK FRIDAY' ?>
+                                <?= LANGUAGE_ID == 'ua' ? 'BLACK FRIDAY -60%' : 'BLACK FRIDAY -60%' ?>
                             </span>
                             <span class="header-menu-badge">
                                 SALE

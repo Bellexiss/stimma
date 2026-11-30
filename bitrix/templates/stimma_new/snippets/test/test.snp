@@ -1,0 +1,15 @@
+<section class="article-block article-block--text">
+    <h2 class="article-block__title">
+        Заголовок блока
+    </h2>
+
+    <div class="article-block__text">
+        <p>
+            Здесь находится текст статьи. Замените этот текст своим содержанием.
+        </p>
+
+        <p>
+            Это второй абзац текста. Его также можно изменить в визуальном редакторе.
+        </p>
+    </div>
+</section>

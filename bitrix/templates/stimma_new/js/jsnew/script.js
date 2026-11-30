@@ -26,6 +26,8 @@ $(document).ready(function () {
     resetMobileZoom();
   });
 
+ 
+
   $(function(){
 
     // DESKTOP ZOOM
@@ -231,6 +233,21 @@ $(document).ready(function () {
               $(this).toggleClass('opened');
               $(this).next().slideToggle();
         }
+    });
+
+    $(document).on("click", ".blog-detail-struct-title-block", function () {
+        if ($(this).hasClass("opened")) {
+              $(this).toggleClass('opened');
+              $(this).next().slideToggle();
+        }else{
+              $(".blog-detail-struct-title-block").removeClass("opened");
+              $(this).toggleClass('opened');
+              $(this).next().slideToggle();
+        }
+    });
+
+    $(document).on("click", ".blog-detail-filling-more", function () {
+        $(".blog-detail-filling-cont").addClass("opened");
     });
 
     $(document).on("click", ".chat-btn-dropdown-close", function () {

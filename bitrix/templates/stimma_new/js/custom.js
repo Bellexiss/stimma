@@ -511,6 +511,25 @@ $(document).ready(function()
     $(window).on("scroll", onScroll);
     onScroll();
 
+    $(document).on('click','.choose_your_gift',function()
+    {
+        $('.afterthisgift').html('');
+
+        if($('[name=gift1]:checked').prop('checked'))
+            return true;
+        else
+        {
+            $('.afterthisgift').html('<div style="text-align:center;font-weight:bold;">Не забудь обрати свій подарунок</div>');
+            return false;
+        }
+    });
+
+    $(document).on('change','[name=gift1]',function()
+    {
+        var giftVal = $(this).val();
+        setCookie('mik_gift', giftVal);
+    })
+
     $(document).on('click', '.catalog-item-size-list[data-code="RAZMER"] label', function()
     {
         $(this).closest('.catalog-item-size-list').find('label').removeClass('active');

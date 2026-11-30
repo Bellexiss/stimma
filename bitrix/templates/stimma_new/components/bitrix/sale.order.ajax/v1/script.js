@@ -734,6 +734,10 @@ document.querySelectorAll('.form-block input').forEach(function(input) {
 
 	$(document).on('click','.create_order',function()
 	{
+		if(mik_2026 && !$('[name=gift1]').prop('checked'))
+		{
+			return false;
+		}
 		if(window.is_order == 0)
 			return false;
 		$('.create_error').hide();

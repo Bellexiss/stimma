@@ -25,7 +25,9 @@ class AnalyticsServerSide
         $url = "https://graph.facebook.com/v18.0/{$this->fb_pixel_id}/events";
         $event = [
             'event_name'  => 'Purchase',
+            'event_source_url'  => 'https://stimma.ua/order/',
             'event_time'  => time(),
+            'event_id' => $orderData['order_id'],
             'action_source' => 'website',
             'user_data'   => [
                 'em'                => $this->hashData($orderData['email']),
@@ -39,9 +41,11 @@ class AnalyticsServerSide
             'custom_data' => [
                 'value'    => $orderData['total_amount'],
                 'currency' => 'UAH',
-                'event_id' => $orderData['order_id'],
-                'items'          => $orderData['items'],
-
+                'order_id' => $orderData['order_id'],
+                "content_type" => "product",
+                'contents'          => $orderData['items_fb'],
+                "num_items" => count($orderData['items_sku_fb']),
+                'content_ids'          => $orderData['items_sku_fb'],
                 'utm_source' => $orderData['UTM_SOURCE'],
                 'utm_medium' => $orderData['UTM_MEDIUM'],
                 'utm_campaign' => $orderData['UTM_CAMPAIGN'],
