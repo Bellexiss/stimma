@@ -30,7 +30,7 @@ $startAction =strtotime('31.10.2026 00:00:01');
 $endAction = strtotime('31.10.2026 23:59:59');
 $isHell2026 = $currtime >= $startAction && $currtime <= $endAction ? true : false;
 define('HELL_2026',$isHell2026);
-define('DEV',$_SERVER['SERVER_NAME']) == 'dev.stimma.ua';
+define('DEV',$_SERVER['SERVER_NAME'] == 'dev.stimma.ua');
 
 
 $time1 = strtotime(date('14.11.2026 23:59:59'));
