@@ -405,7 +405,7 @@ if (!in_array(9, $uGroups) && $isActionSekfdate)
                     $productId = $Row['data']['PRODUCT_ID'];
 
 
-                $isSale = $DB->Query('select * from b_iblock_section_element where IBLOCK_ELEMENT_ID = ' . $productId . ' and IBLOCK_SECTION_ID in (352,361,1286,1276,1262,411,407,1290,1170,1277,413,409,408,410)'); // sale + Аксесури
+                $isSale = $DB->Query('select * from b_iblock_section_element where IBLOCK_ELEMENT_ID = ' . $productId . ' and IBLOCK_SECTION_ID in (352,361,1286,1262,411,407,1290,1277,413,409,408,410)'); // sale + Аксесури
                 $isSale = $isSale->Fetch() ? true : false;
 
                 if(!$isSale)
