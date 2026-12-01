@@ -11,7 +11,7 @@ $allQuantityLeft=3;
 
 $allQuantityLeftSection=$allQuantityLeftSectionAccs=[];
 $activeIndex = -1;
-$excludeSections=[361,1286,1276,1262,411,407,1290,1170,1277,413,409,408,410,1311]; // sale + Аксесури + Бонусна шафа
+$excludeSections=[361,1286/*,1276*/,1262,411,407,1290/*,1170*/,1277,413,409,408,410,1311]; // sale + Аксесури + Бонусна шафа
 $bottomSections=[];
 $quantityProduct = 0;
 

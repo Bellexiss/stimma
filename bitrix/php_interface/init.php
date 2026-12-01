@@ -2212,7 +2212,7 @@ function checkDiscountSekfdate($arFields)
         CModule::IncludeModule('iblock');
 
         $result = $sections = [];
-        $excludeSections=[361,1286,1276,1262,411,407,1290,1170,1277,413,409,408,410,1311]; // sale + Аксесури + Бонусна шафа
+        $excludeSections=[361,1286/*,1276*/,1262,411,407,1290/*,1170*/,1277,413,409,408,410,1311]; // sale + Аксесури + Бонусна шафа
         $products = CIBlockElement::GetList([], ['IBLOCK_ID' => 55, 'ID' => $arFields['ID']])->GetNextElement()->GetProperties()['PRODUCTS']['VALUE'];
 
         if(!empty($products))
