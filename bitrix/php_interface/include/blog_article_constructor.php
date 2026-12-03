@@ -119,7 +119,12 @@ class BlogArticleConstructorAdmin
             <script>
                 BX.ready(function () {
                     BX.loadScript(
-                        '/bitrix/php_interface/include/blog_article_constructor.js'
+                        '/bitrix/php_interface/include/blog_article_constructor.js',
+                        function () {
+                            console.log(
+                                'Конструктор статьи: JS загружен'
+                            );
+                        }
                     );
                 });
             </script>

@@ -1,6 +1,35 @@
+console.log(
+    'blog_article_constructor.js запущен'
+);
+
 var ajaxUrl = '/bitrix/tools/blog_article_constructor.php';
 
+BX.ready(function () {
+    console.log(
+        'BX.ready сработал'
+    );
+
+    var roots = document.querySelectorAll(
+        '.blog-article-constructor'
+    );
+
+    console.log(
+        'Найдено конструкторов:',
+        roots.length
+    );
+
+    roots.forEach(function (root) {
+        initArticleConstructor(root);
+    });
+});
+
 function initArticleConstructor(root) {
+
+    console.log(
+        'Инициализация конструктора:',
+        root.getAttribute('data-language')
+    );
+
     if (
         root.getAttribute(
             'data-constructor-initialized'
@@ -227,155 +256,159 @@ function initArticleConstructor(root) {
         }
     );
 
-    saveButton.addEventListener(
-        'click',
-        function () {
-            var result = [];
+    if(saveButton)
+    {
+        saveButton.addEventListener(
+            'click',
+            function () {
+                var result = [];
 
-            sectionsNode.querySelectorAll(
-                '.blog-section'
-            ).forEach(function (sectionNode) {
-                var titleNode = sectionNode.querySelector(
-                    '.blog-section__title'
-                );
-
-                var title = titleNode
-                    ? titleNode.value.trim()
-                    : '';
-
-                if (!title) {
-                    return;
-                }
-
-                var section = {
-                    title: title,
-                    code: makeCode(title),
-                    blocks: []
-                };
-
-                sectionNode.querySelectorAll(
-                    ':scope > .blog-section__blocks > .blog-block'
-                ).forEach(function (blockNode) {
-                    var type = blockNode.getAttribute(
-                        'data-type'
+                sectionsNode.querySelectorAll(
+                    '.blog-section'
+                ).forEach(function (sectionNode) {
+                    var titleNode = sectionNode.querySelector(
+                        '.blog-section__title'
                     );
 
-                    var blockData = {};
+                    var title = titleNode
+                        ? titleNode.value.trim()
+                        : '';
 
-                    if (type === 'text') {
-                        var textNode =
-                            blockNode.querySelector(
-                                '.blog-block__text'
-                            );
-
-                        blockData.text = textNode
-                            ? textNode.value
-                            : '';
-                    }
-
-                    if (type === 'image') {
-                        var altNode =
-                            blockNode.querySelector(
-                                '.blog-block__alt'
-                            );
-
-                        blockData.file_id = parseInt(
-                            blockNode.getAttribute(
-                                'data-file-id'
-                            ) || 0,
-                            10
-                        );
-
-                        blockData.alt = altNode
-                            ? altNode.value
-                            : '';
-                    }
-
-                    if (type === 'slider') {
-                        blockData.slides = [];
-
-                        blockNode.querySelectorAll(
-                            '.blog-slider-file'
-                        ).forEach(function (slideNode) {
-                            blockData.slides.push({
-                                file_id: parseInt(
-                                    slideNode.getAttribute(
-                                        'data-file-id'
-                                    ),
-                                    10
-                                )
-                            });
-                        });
-                    }
-
-
-                    if (type === 'video') {
-                        var videoTitleNode =
-                            blockNode.querySelector(
-                                '.blog-block__video-title'
-                            );
-
-                        var videoCaptionNode =
-                            blockNode.querySelector(
-                                '.blog-block__video-caption'
-                            );
-
-                        blockData.file_id = parseInt(
-                            blockNode.getAttribute(
-                                'data-file-id'
-                            ) || 0,
-                            10
-                        );
-
-                        blockData.title = videoTitleNode
-                            ? videoTitleNode.value
-                            : '';
-
-                        blockData.caption = videoCaptionNode
-                            ? videoCaptionNode.value
-                            : '';
-                    }
-
-                    
-
-                    section.blocks.push({
-                        type: type,
-                        data: blockData
-                    });
-                });
-
-                result.push(section);
-            });
-
-            BX.ajax({
-                url: ajaxUrl,
-                method: 'POST',
-                data: {
-                    action: 'save',
-                    language: language,
-                    element_id: elementId,
-                    sessid: sessid,
-                    data: JSON.stringify(result)
-                },
-                dataType: 'json',
-                onsuccess: function (response) {
-                    if (!response.success) {
-                        statusNode.innerHTML =
-                            '<span style="color:red">' +
-                            response.error +
-                            '</span>';
-
+                    if (!title) {
                         return;
                     }
 
-                    statusNode.innerHTML =
-                        '<span style="color:green">' +
-                        'Сохранено' +
-                        '</span>';
-                }
-            });
-        }
-    );
+                    var section = {
+                        title: title,
+                        code: makeCode(title),
+                        blocks: []
+                    };
+
+                    sectionNode.querySelectorAll(
+                        ':scope > .blog-section__blocks > .blog-block'
+                    ).forEach(function (blockNode) {
+                        var type = blockNode.getAttribute(
+                            'data-type'
+                        );
+
+                        var blockData = {};
+
+                        if (type === 'text') {
+                            var textNode =
+                                blockNode.querySelector(
+                                    '.blog-block__text'
+                                );
+
+                            blockData.text = textNode
+                                ? textNode.value
+                                : '';
+                        }
+
+                        if (type === 'image') {
+                            var altNode =
+                                blockNode.querySelector(
+                                    '.blog-block__alt'
+                                );
+
+                            blockData.file_id = parseInt(
+                                blockNode.getAttribute(
+                                    'data-file-id'
+                                ) || 0,
+                                10
+                            );
+
+                            blockData.alt = altNode
+                                ? altNode.value
+                                : '';
+                        }
+
+                        if (type === 'slider') {
+                            blockData.slides = [];
+
+                            blockNode.querySelectorAll(
+                                '.blog-slider-file'
+                            ).forEach(function (slideNode) {
+                                blockData.slides.push({
+                                    file_id: parseInt(
+                                        slideNode.getAttribute(
+                                            'data-file-id'
+                                        ),
+                                        10
+                                    )
+                                });
+                            });
+                        }
+
+
+                        if (type === 'video') {
+                            var videoTitleNode =
+                                blockNode.querySelector(
+                                    '.blog-block__video-title'
+                                );
+
+                            var videoCaptionNode =
+                                blockNode.querySelector(
+                                    '.blog-block__video-caption'
+                                );
+
+                            blockData.file_id = parseInt(
+                                blockNode.getAttribute(
+                                    'data-file-id'
+                                ) || 0,
+                                10
+                            );
+
+                            blockData.title = videoTitleNode
+                                ? videoTitleNode.value
+                                : '';
+
+                            blockData.caption = videoCaptionNode
+                                ? videoCaptionNode.value
+                                : '';
+                        }
+
+                        
+
+                        section.blocks.push({
+                            type: type,
+                            data: blockData
+                        });
+                    });
+
+                    result.push(section);
+                });
+
+                BX.ajax({
+                    url: ajaxUrl,
+                    method: 'POST',
+                    data: {
+                        action: 'save',
+                        language: language,
+                        element_id: elementId,
+                        sessid: sessid,
+                        data: JSON.stringify(result)
+                    },
+                    dataType: 'json',
+                    onsuccess: function (response) {
+                        if (!response.success) {
+                            statusNode.innerHTML =
+                                '<span style="color:red">' +
+                                response.error +
+                                '</span>';
+
+                            return;
+                        }
+
+                        statusNode.innerHTML =
+                            '<span style="color:green">' +
+                            'Сохранено' +
+                            '</span>';
+                    }
+                });
+            }
+        );    
+    }
+    
 
     function addBlock(section, type) {
         var blocksNode = section.querySelector(

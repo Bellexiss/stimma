@@ -238,9 +238,12 @@ if(strpos($APPLICATION->GetCurPage(), '/podarochnyy_sertifikat') !== false)
         ],
     ];
 }
-$isAcsesuaries = (strpos($APPLICATION->GetCurPage(), '/aksessuary/') !== false || strpos($APPLICATION->GetCurPage(), '/bonusna_shafa/') !== false) && $arResult['IBLOCK_SECTION_ID'] != 1170 && $arResult['IBLOCK_SECTION_ID'] != 411 && $arResult['IBLOCK_SECTION_ID'] != 1262;
+$isAcsesuaries = (strpos($APPLICATION->GetCurPage(), '/aksessuary/') !== false || strpos($APPLICATION->GetCurPage(), '/bonusna_shafa/') !== false) 
+                && $arResult['IBLOCK_SECTION_ID'] != 1170 
+                && $arResult['IBLOCK_SECTION_ID'] != 411 
+                && $arResult['IBLOCK_SECTION_ID'] != 1262;
 
-if(in_array($arResult['ID'], [47178,47183,47188,47191,47194,47198]))
+if(in_array($arResult['ID'], [47178,47183,47188,47191,47194,47198,62666]))
     $isAcsesuaries=false;
 $bonusProduct = $arResult['PROPERTIES']['PROP_BONUS_PRICE']['VALUE'] > 0;
 if(in_array($arResult['ID'], [47178,47183,47191,47188,47194,47198]))

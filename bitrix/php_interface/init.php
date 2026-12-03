@@ -2923,8 +2923,8 @@ function generateFeedGoogleNew()
         if(!$section['UF_GOOGLE_ID']) continue;
         $gCat = $Props['GOOGLE_CAT_ID']['VALUE'] ? $Props['GOOGLE_CAT_ID']['VALUE'] : $section['UF_GOOGLE_ID'];
 
-        $nameUA = $Props['GOOGLE_UA_NAME']['VALUE'] ? $Props['GOOGLE_UA_NAME']['VALUE'] : $Props['NAME_UA']['VALUE'];
-        $nameRU = $Props['GOOGLE_RU_NAME']['VALUE'] ? $Props['GOOGLE_RU_NAME']['VALUE'] : $fields['NAME'];
+        $nameUA = $Props['NAME_UA']['VALUE'];
+        $nameRU = $fields['NAME'];
 
 
         $gPrice = '';
@@ -3956,6 +3956,7 @@ function sendNewSmsToClient($id)
                 {
                     $DB->Query('update b_catalog_product set QUANTITY = ' . $newQuantity . ' where ID = ' . $record['ID']);
                     $DB->Query('update b_iblock_element set SORT = 500 where ID = ' . $record['ID'] . ' and (SORT = 500 or SORT = 1000 or SORT = 0)');
+                    Bitrix\Main\Diag\Debug::writeToFile(date('d.m.Y H:i:s'), 'change sort to 500 in (1) ' . $record['ID'], '/change_sort.txt');
                 }
             }
         }
@@ -4043,6 +4044,7 @@ function sendSmsToClient(\Bitrix\Main\Event $event)
                 {
                     $DB->Query('update b_catalog_product set QUANTITY = ' . $newQuantity . ' where ID = ' . $record['ID']);
                     $DB->Query('update b_iblock_element set SORT = 500 where ID = ' . $record['ID'] . ' and (SORT = 500 or SORT = 1000 or SORT = 0)');
+                    Bitrix\Main\Diag\Debug::writeToFile(date('d.m.Y H:i:s'), 'change sort to 500 in () ' . $record['ID'], '/change_sort.txt');
                 }
             }
         }
@@ -4410,9 +4412,11 @@ function sendNewEmailToClientNotPayed($id, $send = true)
                         <td style="box-sizing: border-box; padding: 0; margin: 0;">
                             <table style="box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; border-spacing: 0; color: #000000; padding: 0" width="100%">
                                 <tr style="box-sizing: border-box; padding: 0; margin: 0;">
-                                    <td style="box-sizing: border-box; margin: 0; padding: 10px 0;width: 100%; font-weight: 700; font-size: 20px;">
+                                    <td style="box-sizing: border-box; margin: 0; padding: 10px 0;width: 100%; font-weight: 700; font-size: 20px;text-align:justify;">
                                         Твоє замовлення №<?=$id?> ще не оплачене. Заверши покупку, поки обрані моделі та розміри є в наявності ⏳
                                     </td>
+                                </tr>
+                                <tr style="box-sizing: border-box; padding: 0; margin: 0;">
                                     <td style="box-sizing: border-box; margin: 0; padding: 10px 0;">
                                         <a href="https://stimma.ua/order/?ORDER_ID=<?=$id?>" style="box-sizing: border-box; margin: 0; padding: 7px 10px; font-size: 20px; text-decoration: none; text-transform: uppercase; border-radius: 50px; color: #ffffff; background: #9ca848;">
                                           СПЛАТИТИ
@@ -5507,7 +5511,10 @@ function updateSortingProduct()
                 $DB->Query('update b_iblock_element set SORT = 0 where ID = ' . $product['ID']);
             }
             else
-                $DB->Query('update b_iblock_element set SORT = 500 where ID = ' . $product['ID'] . ' and (SORT = 500 or SORT = 1000 or SORT = 0)');
+                {
+                    $DB->Query('update b_iblock_element set SORT = 500 where ID = ' . $product['ID'] . ' and (SORT = 500 or SORT = 1000 or SORT = 0)');
+                    Bitrix\Main\Diag\Debug::writeToFile(date('d.m.Y H:i:s'), 'change sort to 500 in (3) ' . $product['ID'], '/change_sort.txt');
+                }
         }
 
         $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 21, 'SECTION_ID' => 350]);
@@ -7617,3 +7624,349 @@ AddEventHandler(
         'onInit',
     ]
 );
+
+function generateTryoraFeed()
+{
+    global $DB;
+    CModule::IncludeModule('iblock');
+
+    $content = '<?xml version="1.0" encoding="UTF-8"?><catalog>';
+
+    $categories = '<categories>';
+
+
+    $res = $DB -> Query('select * from max_color_reference');
+    while ($record = $res -> Fetch())
+        $colorRef[$record['UF_XML_ID']] = $record;
+
+    $uaNames = [];
+    $res = $DB->Query('select VALUE_ID, UF_NAME_UA from b_uts_iblock_21_section ');
+    while ($record = $res->Fetch())
+        $uaNames[$record['VALUE_ID']] = $record['UF_NAME_UA'];
+
+    $res = $DB->Query('select * from b_iblock_section where IBLOCK_ID = 21 and ACTIVE = \'Y\' and ID != 510 order by DEPTH_LEVEL asc');
+
+    while ($category = $res->Fetch())
+    {
+
+
+        $categories .= '<category>';
+        $categories .= '<id>'.$category['ID'].'</id>';
+        $categories .= '<parent_id>'.$category['IBLOCK_SECTION_ID'].'</parent_id>';
+        $categories .= '<active>true</active>';
+
+        $categories .= '
+        <translations>
+                <translation lang="ru">
+                    <name>'.$category['NAME'].'</name>
+                </translation>
+                <translation lang="uk">
+                    <name>'.$uaNames[$category['ID']].'</name>
+                </translation>
+            </translations>
+
+        ';
+
+        $categories .= '</category>';
+    }
+
+    $categories .= '</categories>';
+
+
+    $products = '';
+
+    $res = CIBlockElement::GetList(['ID'=>'desc'], ['IBLOCK_ID' => 21, 'ACTIVE' => 'Y']);
+
+    while ($record = $res -> GetNextElement())
+    {
+        $fields = $record -> GetFields();
+        $Props = $record -> GetProperties();
+
+
+        $offersPropDB = CIBlockElement::GetList([], ['IBLOCK_ID' => 25,'PROPERTY_CML2_LINK' => $fields['ID']]);
+
+        $sizes = $offers = [];
+        $material = $sklad = '';
+
+        $available = 'out of stock';
+        //$available = 'in stock';
+
+        while ($offersProp = $offersPropDB->GetNextElement())
+        {
+            $offersFields = $offersProp->GetFields();
+            $offersProp = $offersProp->GetProperties();
+            
+            //$dateCreated =  date('d.m.Y H:i:s',$offersFields['DATE_CREATE']);
+            //$dateModified =  date('d.m.Y H:i:s',$offersFields['TIMESTAMP_X']);
+
+            //$datePreorder = '';
+
+            //$offersFields['DATE_CREATE_X'] = $dateCreated;
+            //$offersFields['DATE_MODIFIED_X'] = $dateModified;
+
+            $quantity = $DB->Query('select * from b_catalog_product where ID = ' . $offersFields['ID'])->Fetch();
+            $available = $quantity['QUANTITY'];
+
+            if($offersProp['MATERIAL']['VALUE'][0])
+                $materialRu = $offersProp['MATERIAL']['VALUE'][0];
+            if($offersProp['SOSTAV']['VALUE'])
+                $skladRu = $offersProp['SOSTAV']['VALUE'];
+            if($offersProp['RAZMER']['VALUE'])
+                $sizes[$offersFields['ID']] = $offersProp['RAZMER']['VALUE'];
+
+            if(isset($name_ua['MATERIAL']['values'][$offersProp['MATERIAL']['VALUE_XML_ID'][0]]))
+                $offersProp['MATERIAL']['VALUE'][0] = $name_ua['MATERIAL']['values'][$offersProp['MATERIAL']['VALUE_XML_ID'][0]];
+
+            if(isset($name_ua['SOSTAV']['values'][$offersProp['SOSTAV']['VALUE_XML_ID']]))
+            {
+                $offersProp['SOSTAV']['VALUE'] = $name_ua['SOSTAV']['values'][$offersProp['SOSTAV']['VALUE_XML_ID']];
+            }
+
+            if($offersProp['MATERIAL']['VALUE'][0])
+                $material = $offersProp['MATERIAL']['VALUE'][0];
+            if($offersProp['SOSTAV']['VALUE'])
+                $sklad = $offersProp['SOSTAV']['VALUE'];
+            if($offersProp['RAZMER']['VALUE'])
+                $sizes[$offersFields['ID']] = $offersProp['RAZMER']['VALUE'];
+
+            $offersFields['AVAILABLE'] = intval($available);
+
+            $offers[$offersFields['ID']] = $offersFields;
+            $offers[$offersFields['ID']]['PROPERTIES'] = $offersProp;
+        }
+
+        $img = $fields['PREVIEW_PICTURE'] ? $fields['PREVIEW_PICTURE'] : $fields['DETAIL_PICTURE'];
+        $img = CFile::GetFileArray($img)['SRC'];
+
+        $price = CCatalogProduct::GetOptimalPrice($fields['ID']);
+        $basePrice = CPrice::GetBasePrice($fields['ID']);
+        $basePrice['PRICE'] = intval($basePrice['PRICE']);
+
+        $dPage = CIBlockElement::GetByID($fields['ID']) -> GetNext();
+
+        # UA
+        if($colorRef[$Props['COLOR_REF']['VALUE']]['UF_NAME_UA'])
+            $text .= ' Колір: '.$colorRef[$Props['COLOR_REF']['VALUE']]['UF_NAME_UA'].'.';
+        elseif($colorRef[$Props['COLOR']['VALUE']]['UF_NAME_UA'])
+            $text .= ' Колір: '.$colorRef[$Props['COLOR']['VALUE']]['UF_NAME_UA'].'.';
+        if(!empty($sizes))
+            $text .= ' Розміри: '.implode(',',$sizes).'.';
+        if(!empty($material))
+            $text .= ' Матеріал: '.$material.'.';
+        if(!empty($sklad))
+            $text .= ' Склад: '.$sklad.'. ';
+
+        $text = str_replace('  ',' ',$text);
+        # /UA
+
+        # RU
+        if($colorRef[$Props['COLOR_REF']['VALUE']]['UF_NAME'])
+            $textRu .= ' Цвет: '.$colorRef[$Props['COLOR_REF']['VALUE']]['UF_NAME'].'.';
+        elseif($colorRef[$Props['COLOR']['VALUE']]['UF_NAME'])
+            $textRu .= ' Цвет: '.$colorRef[$Props['COLOR']['VALUE']]['UF_NAME'].'.';
+        if(!empty($sizes))
+            $textRu .= ' Размеры: '.implode(',',$sizes).'.';
+        if(!empty($material))
+            $textRu .= ' Материал: '.$materialRu.'.';
+        if(!empty($sklad))
+            $textRu .= ' Состав: '.$skladRu.'. ';
+
+        $textRu = str_replace('  ',' ',$textRu);
+        # /RU
+
+        $additionalPhoto = $additionalPhotoTikTok = $additionalPhotoGoogle = '';
+        if(!empty($Props['PHOTO_GALLERY']['VALUE']) && isset($Props['PHOTO_GALLERY']['VALUE'][0]))
+        {
+            $img = CFile::GetFileArray($Props['PHOTO_GALLERY']['VALUE'][0])['SRC'];
+            
+        }
+
+        $obSections = $DB->Query('select * from b_iblock_section_element  where IBLOCK_ELEMENT_ID = ' . $fields['ID'] . ' order by IBLOCK_SECTION_ID desc');
+        $chain = [];
+        while($arSection = $obSections->Fetch())
+            if($arSection['IBLOCK_SECTION_ID'])
+                $chain[] = '<category_id>'.$arSection['IBLOCK_SECTION_ID'].'</category_id>';
+
+        $material = '';
+        if($offersProp['MATERIAL']['VALUE_XML_ID'][0])
+        {
+            //if(isset($name_ua['MATERIAL']['values'][$offersProp['MATERIAL']['VALUE_XML_ID'][0]]))
+            //$offersProp['MATERIAL']['VALUE'][0] = $name_ua['MATERIAL']['values'][$offersProp['MATERIAL']['VALUE_XML_ID'][0]];
+            //$material = '<g:material>'.$offersProp['MATERIAL']['VALUE'][0].'</g:material>';
+            $material = '<g:material>'.$material.'</g:material>';
+            $materialRu = '<g:material>'.$materialRu.'</g:material>';
+        }
+        //if($Props['MATERIAL']['VALUE'])
+        //    $material = '<g:material>'.$Props['MATERIAL']['VALUE'].'</g:material>';
+
+        $section = CIBlockSection::GetList([], ['IBLOCK_ID' => 21, 'ID' => $fields['IBLOCK_SECTION_ID']], false, ['ID','IBLOCK_ID','UF_GOOGLE_ID'])->Fetch();
+        if(!$section['UF_GOOGLE_ID']) continue;
+        $gCat = $Props['GOOGLE_CAT_ID']['VALUE'] ? $Props['GOOGLE_CAT_ID']['VALUE'] : $section['UF_GOOGLE_ID'];
+
+        $nameUA = $Props['NAME_UA']['VALUE'];
+        $nameRU = $fields['NAME'];
+
+
+        $gPrice = '';
+        if($basePrice['PRICE']>$price['RESULT_PRICE']['DISCOUNT_PRICE'])
+            $gPrice = '<g:price>'.$basePrice['PRICE'].' UAH</g:price>
+		                <g:sale_price>'.$price['RESULT_PRICE']['DISCOUNT_PRICE'].' UAH</g:sale_price>';
+        else $gPrice = '<g:price>'.$basePrice['PRICE'].' UAH</g:price>';
+
+
+        $products .= '<product>
+                    <!-- Core -->
+                    <id>'.$fields['ID'].'</id>
+
+                    <!-- Stock -->
+
+                    <!-- Visibility -->
+                    <hide_tryora_canvas>false</hide_tryora_canvas>
+                    <hide_tryora_vto>false</hide_tryora_vto>
+
+
+                    <!-- Pricing -->
+                    <price>'.$basePrice['PRICE'].'</price>
+                    <currency_id>UAH</currency_id>
+                    <discount_percentage>'.intval(round(($basePrice['PRICE'] - $price['RESULT_PRICE']['DISCOUNT_PRICE']) / $basePrice['PRICE'] * 100)).'</discount_percentage>
+
+                    <!-- Media -->
+                    <picture>'.str_replace('/upload', 'upload', $img).'</picture>
+
+                    <!-- Meta -->
+                    <vendor>STIMMA</vendor>
+                    <date_added>'.date('Y-m-d H:i:s',strtotime($fields['DATE_CREATE'])).'</date_added>
+                    <date_modified>'.date('Y-m-d H:i:s',strtotime($fields['TIMESTAMP_X'])).'</date_modified>
+
+                    <!-- Attributes -->
+                    <length>0.0</length>
+
+                    <!-- Categories -->
+                    <categories>
+                        '.implode('',$chain).'
+                    </categories>';
+        
+
+        if(!empty($sizes))
+        {
+            $products .= '<!-- Options -->
+                    <options>';
+            foreach ($sizes as $sizeID => $size)
+            {
+                $nameUa = preg_replace('/\s\d{6}\s/', ' ', $offers[$sizeID]['PROPERTIES']['NAME_UA']['VALUE']);
+                $nameRu = preg_replace('/\s\d{6}\s/', ' ', $offers[$sizeID]['PROPERTIES']['NAME_RU']['VALUE']);
+
+                $products .= '
+                
+
+                    
+                        <option>
+                            <external_option_id>'.$offers[$sizeID]['PROPERTIES']['ARTICLE']['ID'].'</external_option_id>
+                            <external_option_value_id>'.$offers[$sizeID]['PROPERTIES']['ARTICLE']['PROPERTY_VALUE_ID'].'</external_option_value_id>
+
+                            <name>'.$colorRef[$Props['COLOR']['VALUE']]['UF_NAME_UA'].'</name>
+                            <option_type>color</option_type>
+
+                            <price>'.$price['RESULT_PRICE']['DISCOUNT_PRICE'].'</price>
+                            <price_prefix>+</price_prefix>
+
+                            <quantity>'.$offers[$sizeID]['AVAILABLE'].'</quantity>
+                            <subtract>true</subtract>
+                        </option>
+
+                        <option>
+                            <external_option_id>'.$offers[$sizeID]['PROPERTIES']['RAZMER']['ID'].'</external_option_id>
+                            <external_option_value_id>'.$offers[$sizeID]['PROPERTIES']['RAZMER']['PROPERTY_VALUE_ID'].'</external_option_value_id>
+
+                            <name>'.$size.'</name>
+                            <option_type>size</option_type>
+
+                            <price>'.$price['RESULT_PRICE']['DISCOUNT_PRICE'].'</price>
+                            <price_prefix>+</price_prefix>
+
+                            <quantity>'.$offers[$sizeID]['AVAILABLE'].'</quantity>
+                            <subtract>true</subtract>
+                        </option>
+                    
+
+                ';
+               
+            }
+
+            $products .= '</options>';
+        }
+        else
+        {
+            //if($quantity['QUANTITY'] > 0)
+           /* $content .= '
+            <entry>
+                <g:id>'.$fields['ID'].'</g:id>
+                <g:title>'.$nameUA.'</g:title>
+                <g:description><![CDATA['.$text.']]></g:description>
+                <g:link>https://stimma.ua'.$dPage['DETAIL_PAGE_URL'].'</g:link>
+                <g:image_link>https://stimma.ua'.$img.'</g:image_link>
+                '.$additionalPhotoGoogle.'
+                <g:availability>'.$available.'</g:availability>
+                '.$gPrice.'
+                <g:product_type>'.$chain.'</g:product_type>
+                <g:brand>STIMMA</g:brand>
+                <g:identifier_exists>no</g:identifier_exists>
+                <g:condition>new</g:condition>
+                <g:color>'.$mainColors[$Props['COLOR']['VALUE']].'</g:color>
+                <g:google_product_category>'.$gCat.'</g:google_product_category>
+                '.$material.'
+                <g:custom_label_0>'.$newCollection.'</g:custom_label_0>
+                <g:custom_label_1>'.$Props['CUSTOM_LABEL_1']['VALUE'].'</g:custom_label_1>
+                <g:custom_label_2>'.$Props['CUSTOM_LABEL_2']['VALUE'].'</g:custom_label_2>
+            </entry>
+                    ';
+            //if($quantity['QUANTITY'] > 0)
+            $contentRu .= '
+            <entry>
+                <g:id>'.$fields['ID'].'</g:id>
+                <g:title>'.$nameRU.'</g:title>
+                <g:description><![CDATA['.$textRu.']]></g:description>
+                <g:link>https://stimma.ua/ru'.$dPage['DETAIL_PAGE_URL'].'</g:link>
+                <g:image_link>https://stimma.ua'.$img.'</g:image_link>
+                '.$additionalPhotoGoogle.'
+                <g:availability>'.$available.'</g:availability>
+                '.$gPrice.'
+                <g:product_type>'.$chain.'</g:product_type>
+                <g:brand>STIMMA</g:brand>
+                <g:identifier_exists>no</g:identifier_exists>
+                <g:condition>new</g:condition>
+                <g:color>'.$mainColors[$Props['COLOR']['VALUE']].'</g:color>
+                <g:google_product_category>'.$gCat.'</g:google_product_category>
+                '.$materialRu.'
+                <g:custom_label_0>'.$newCollection.'</g:custom_label_0>
+                <g:custom_label_1>'.$Props['CUSTOM_LABEL_1']['VALUE'].'</g:custom_label_1>
+                <g:custom_label_2>'.$Props['CUSTOM_LABEL_2']['VALUE'].'</g:custom_label_2>
+            </entry>
+                    ';*/
+        }
+
+        $products .= ' <!-- Translations -->
+                    <translations>
+                        <translation lang="ru">
+                            <name>'.$nameRU.'</name>
+                            <url>https://stimma.ua/ru'.$dPage['DETAIL_PAGE_URL'].'</url>
+                        </translation>
+
+                        <translation lang="uk">
+                            <name>'.$nameUA.'</name>
+                            <url>https://stimma.ua'.$dPage['DETAIL_PAGE_URL'].'</url>
+                        </translation>
+                    </translations>
+
+                </product>';
+
+
+    }
+
+    $content .= $categories.$products.'</catalog>';
+    
+    
+    
+
+    file_put_contents($_SERVER['DOCUMENT_ROOT'].'/tryora_feed.xml', $content);
+}

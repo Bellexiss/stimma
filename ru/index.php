@@ -1519,10 +1519,10 @@ if(isset($_GET['newstimma']) || NEW_STIMMA )
             <div class="look-info">
                 <div class="look-info-text-block">
                     <div class="look-info-title">
-                        Get the Look
+                        PARTY LOOKS
                     </div>
                     <div class="look-info-title look-info-title-mobile">
-                            GET THE LOOK. Збирай образ. Збільшуй знижку
+                            PARTY LOOKS. Збирай образ. Збільшуй знижку
                         </div>
                         <div class="look-info-text">
                             Собирай образ. Увеличивай скидку<br><br>

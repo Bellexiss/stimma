@@ -35,6 +35,8 @@ $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 21, 'ACTIVE' => 'Y', 'NAME' =
 while ($record = $res -> GetNext())
 {
     $resFile = $DB->Query('select * from b_iblock_element_property where IBLOCK_PROPERTY_ID = 239 and IBLOCK_ELEMENT_ID = ' . $record['ID'])->Fetch()["VALUE"];
+    if(!$resFile)
+        $resFile = $record['PREVIEW_PICTURE'] ? $record['PREVIEW_PICTURE'] : $arResult['DETAIL_PICTURE'];
 
     $colorVariants[$record['PROPERTY_COLOR_VALUE']] = $record['DETAIL_PAGE_URL'];
     //$pictureVariants[$record['PROPERTY_COLOR_VALUE']]['img'] = CFile::ResizeImageGet($record['PREVIEW_PICTURE'], array('width'=>530, 'height'=>780), BX_RESIZE_IMAGE_PROPORTIONAL, true)['src'];

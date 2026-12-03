@@ -309,7 +309,7 @@ $facebookFind = $DB->Query('select * from facebook_purchase where UF_ORDER_ID = 
 if(!$facebookFind['UF_STATUS'])
 {
     $usdRate = COption::GetOptionString("my_module", "usd_rate",'41.7');
-    ?>
+    ?> 
 
     <script>
         dataLayer.push({ ecommerce: null });

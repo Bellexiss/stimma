@@ -1018,6 +1018,11 @@ if(!empty($textRunning))
     $end = strtotime(date('30.11.2026 23:59:59'));
     $cur = strtotime(date('d.m.Y H:i:s'));
     $isTask316 = $cur >= $start && $cur <= $end;
+
+    $start = DEV ? strtotime(date('02.12.2026 08:00:00')) : strtotime(date('11.12.2026 08:00:00'));
+    $end = strtotime(date('31.12.2026 23:59:59'));
+    $cur = strtotime(date('d.m.Y H:i:s'));
+    $isTask327 = $cur >= $start && $cur <= $end;
     ?>
   <div class="offcanvas-body">
     <div class="header-menu-body">
@@ -1463,7 +1468,7 @@ if(!empty($textRunning))
                 <div class="header-menu-item">
                     <div class="header-menu-item-dropdown-title">
                         <a href="<?=$ru?>/catalog/bonusna_shafa/" class="header-menu-link">
-                            <span style="color:var(--peach)">
+                            <span style="<?= !$isTask327 ? 'color:var(--peach);' : '' ?>">
                                 <?=LANGUAGE_ID=='ua' ? 'БОНУСНА ШАФА' : 'БОНУСНАЯ ШАФА'?>
                             </span>
                         </a>
@@ -1473,9 +1478,19 @@ if(!empty($textRunning))
             <div class="header-menu-group bordered">
                 <div class="header-menu-item little">
                     <a href="<?=$ru?>/catalog/podarochnyy_sertifikat/" class="header-menu-link">
-                        <span>
-                            <?=LANGUAGE_ID=='ua' ? 'Подарунковий сертифікат' : 'Подарочный сертификат'?>
-                        </span>
+                        
+                            <?
+                            if($isTask327)
+                            {
+                                ?><span style="color:#9ca944;"><?=LANGUAGE_ID=='ua' ? 'SECRET SANTA' : 'SECRET SANTA'?></span><?
+                            }
+                            else
+                            {
+                                ?><span><?=LANGUAGE_ID=='ua' ? 'Подарунковий сертифікат' : 'Подарочный сертификат'?></span><?
+                            }
+                            ?>
+                            
+                        
                     </a>
                 </div>
                 <div class="header-menu-item little">
